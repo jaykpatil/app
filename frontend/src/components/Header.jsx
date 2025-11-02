@@ -77,12 +77,52 @@ const Header = () => {
             <button className="hidden md:flex items-center gap-2 hover:text-gray-600 transition-colors">
               <Heart size={22} />
             </button>
-            <button className="flex items-center gap-2 hover:text-gray-600 transition-colors">
+            <button className="flex items-center gap-2 hover:text-gray-600 transition-colors relative">
               <ShoppingBag size={22} />
+              {cartCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-green-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                  {cartCount}
+                </span>
+              )}
             </button>
-            <button className="hidden md:block px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors text-sm font-medium">
-              Sign in
-            </button>
+            
+            {isAuthenticated ? (
+              <div className="relative">
+                <button
+                  onClick={() => setShowUserMenu(!showUserMenu)}
+                  className="hidden md:flex items-center gap-2 px-4 py-2 bg-gray-100 rounded hover:bg-gray-200 transition-colors"
+                >
+                  <User size={18} />
+                  <span className="text-sm font-medium">{user?.name}</span>
+                  <ChevronDown size={16} />
+                </button>
+                
+                {showUserMenu && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
+                    <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                      My Profile
+                    </a>
+                    <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                      My Orders
+                    </a>
+                    <button
+                      onClick={handleLogout}
+                      className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 flex items-center gap-2"
+                    >
+                      <LogOut size={16} />
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <button
+                onClick={() => setIsAuthModalOpen(true)}
+                className="hidden md:block px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors text-sm font-medium"
+              >
+                Sign in
+              </button>
+            )}
           </div>
         </div>
 
