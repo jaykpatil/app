@@ -164,11 +164,13 @@ const Header = () => {
               </button>
             ))}
             <button className="mt-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors text-sm font-medium">
-              Sign in
+              {isAuthenticated ? user?.name : 'Sign in'}
             </button>
           </div>
         </div>
       )}
+      
+      <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
     </header>
   );
 };
