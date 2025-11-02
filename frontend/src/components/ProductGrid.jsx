@@ -92,16 +92,16 @@ const ProductGrid = () => {
                 {/* Hover Actions */}
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
                   <button
-                    onClick={() => toggleWishlist(product.id)}
+                    onClick={(e) => handleToggleWishlist(product.id, e)}
                     className="p-3 bg-white rounded-full hover:bg-gray-100 transition-colors"
                   >
                     <Heart
                       size={20}
-                      className={wishlist.includes(product.id) ? 'fill-red-500 text-red-500' : 'text-gray-800'}
+                      className={isInWishlist(product.id) ? 'fill-red-500 text-red-500' : 'text-gray-800'}
                     />
                   </button>
                   <button
-                    onClick={() => addToCart(product.id)}
+                    onClick={(e) => handleAddToCart(product.id, e)}
                     className="p-3 bg-white rounded-full hover:bg-gray-100 transition-colors"
                   >
                     <ShoppingBag size={20} className="text-gray-800" />
