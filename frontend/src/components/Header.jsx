@@ -1,0 +1,107 @@
+import React, { useState } from 'react';
+import { Search, Heart, ShoppingBag, ChevronDown, Menu, X } from 'lucide-react';
+import { categories } from '../mockData';
+
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  return (
+    <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+      {/* Top Bar */}
+      <div className="bg-gray-50 py-2 px-4 text-center text-xs text-gray-600">
+        Free shipping on orders above ₹1999 | Easy Returns
+      </div>
+
+      {/* Main Header */}
+      <div className="max-w-[1920px] mx-auto px-6 py-4">
+        <div className="flex items-center justify-between gap-8">
+          {/* Logo */}
+          <div className="flex items-center gap-4">
+            <button 
+              className="lg:hidden"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+            <a href="/" className="flex items-center">
+              <h1 className="text-2xl font-serif italic text-gray-800">Westside</h1>
+            </a>
+          </div>
+
+          {/* Search Bar */}
+          <div className="hidden md:flex flex-1 max-w-xl">
+            <div className="relative w-full">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+              <input
+                type="text"
+                placeholder="Search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:border-gray-500 transition-colors"
+              />
+            </div>
+          </div>
+
+          {/* Right Icons */}
+          <div className="flex items-center gap-6">
+            <button className="hidden md:flex items-center gap-2 hover:text-gray-600 transition-colors">
+              <Heart size={22} />
+            </button>
+            <button className="flex items-center gap-2 hover:text-gray-600 transition-colors">
+              <ShoppingBag size={22} />
+            </button>
+            <button className="hidden md:block px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors text-sm font-medium">
+              Sign in
+            </button>
+          </div>
+        </div>
+
+        {/* Navigation */}
+        <nav className="hidden lg:flex items-center justify-center gap-8 mt-4 text-sm">
+          {categories.map((category) => (
+            <button
+              key={category.id}
+              className="flex items-center gap-1 text-gray-700 hover:text-gray-900 transition-colors py-2 font-medium"
+            >
+              {category.name}
+              {category.hasDropdown && <ChevronDown size={16} />}
+            </button>
+          ))}
+        </nav>
+      </div>
+
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="lg:hidden bg-white border-t border-gray-200 px-6 py-4">
+          <div className="flex flex-col gap-4">
+            <div className="relative w-full mb-4">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+              <input
+                type="text"
+                placeholder="Search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:border-gray-500"
+              />
+            </div>
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                className="flex items-center justify-between text-gray-700 hover:text-gray-900 transition-colors py-2"
+              >
+                {category.name}
+                {category.hasDropdown && <ChevronDown size={16} />}
+              </button>
+            ))}
+            <button className="mt-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors text-sm font-medium">
+              Sign in
+            </button>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+};
+
+export default Header;
