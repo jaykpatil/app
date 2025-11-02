@@ -1,24 +1,60 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Heart, ShoppingBag } from 'lucide-react';
-import { products } from '../mockData';
+import { useCart } from '../contexts/CartContext';
+import { useWishlist } from '../contexts/WishlistContext';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const ProductGrid = () => {
-  const [wishlist, setWishlist] = useState([]);
-  const [cart, setCart] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const { addToCart } = useCart();
+  const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist();
 
-  const toggleWishlist = (productId) => {
-    setWishlist(prev => 
-      prev.includes(productId) 
-        ? prev.filter(id => id !== productId)
-        : [...prev, productId]
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
+  const fetchProducts = async () => {
+    try {
+      const response = await axios.get(`${API}/products?limit=12`);
+      setProducts(response.data.products);
+    } catch (error) {
+      console.error('Error fetching products:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleToggleWishlist = async (productId, e) => {
+    e.stopPropagation();
+    if (isInWishlist(productId)) {
+      await removeFromWishlist(productId);
+    } else {
+      await addToWishlist(productId);
+    }
+  };
+
+  const handleAddToCart = async (productId, e) => {
+    e.stopPropagation();
+    const result = await addToCart(productId, 1);
+    if (result.success) {
+      // Show success toast (simplified with alert for now)
+      alert('Added to cart!');
+    }
+  };
+
+  if (loading) {
+    return (
+      <section className=\"py-12 md:py-16 bg-gray-50\">
+        <div className=\"max-w-[1920px] mx-auto px-6 text-center\">
+          <p className=\"text-gray-600\">Loading products...</p>
+        </div>
+      </section>
     );
-  };
-
-  const addToCart = (productId) => {
-    setCart(prev => [...prev, productId]);
-    // Show toast notification (simplified)
-    alert('Added to cart!');
-  };
+  }
 
   return (
     <section className="py-12 md:py-16 bg-gray-50">
