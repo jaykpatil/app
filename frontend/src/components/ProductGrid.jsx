@@ -48,9 +48,9 @@ const ProductGrid = () => {
 
   if (loading) {
     return (
-      <section className=\"py-12 md:py-16 bg-gray-50\">
-        <div className=\"max-w-[1920px] mx-auto px-6 text-center\">
-          <p className=\"text-gray-600\">Loading products...</p>
+      <section className="py-12 md:py-16 bg-gray-50">
+        <div className="max-w-[1920px] mx-auto px-6 text-center">
+          <p className="text-gray-600">Loading products...</p>
         </div>
       </section>
     );
